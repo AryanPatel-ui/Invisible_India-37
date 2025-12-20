@@ -1,5 +1,7 @@
 "use client"
 
+import type React from "react"
+
 import { useState } from "react"
 import { useAuth } from "@/lib/auth-context"
 import { useData } from "@/lib/data-context"
@@ -10,7 +12,6 @@ import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
   Dialog,
   DialogContent,
@@ -19,25 +20,27 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { ProtectedRoute } from "@/components/protected-route"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
-  ThumbsUp,
-  MessageCircle,
+  CheckCircle2,
   Plus,
   Filter,
-  Lightbulb,
   MapPin,
-  Calendar,
   Users,
-  AlertTriangle,
-  CheckCircle2,
+  ThumbsUp,
+  MessageCircle,
+  Lightbulb,
+  Calendar,
   Clock,
+  AlertTriangle,
+  Trash2,
 } from "lucide-react"
 import type { Issue } from "@/lib/data-context"
+import ProtectedRoute from "@/components/protected-route" // Import ProtectedRoute
 
 export default function IssuesPage() {
   const { user } = useAuth()
-  const { issues, addIssue, addSolution, addComment, upvoteIssue, upvoteSolution } = useData()
+  const { issues, addIssue, deleteIssue, addSolution, addComment, upvoteIssue, upvoteSolution } = useData()
   const [selectedIssue, setSelectedIssue] = useState<Issue | null>(null)
   const [filterCategory, setFilterCategory] = useState<string>("all")
   const [filterStatus, setFilterStatus] = useState<string>("active")
@@ -118,6 +121,22 @@ export default function IssuesPage() {
     })
 
     setNewComment("")
+  }
+
+  const handleDeleteIssue = (issueId: string, e: React.MouseEvent) => {
+    e.stopPropagation()
+    if (!user) return
+
+    if (window.confirm("Are you sure you want to delete this issue? This action cannot be undone.")) {
+      const success = deleteIssue(issueId, user.id)
+      if (success) {
+        if (selectedIssue?.id === issueId) {
+          setSelectedIssue(null)
+        }
+      } else {
+        alert("You can only delete issues that you created.")
+      }
+    }
   }
 
   const getSeverityColor = (severity: string) => {
@@ -387,7 +406,19 @@ export default function IssuesPage() {
                       </div>
                       <CardDescription className="text-base">{issue.description}</CardDescription>
                     </div>
-                    <Badge className={getSeverityColor(issue.severity)}>{issue.severity}</Badge>
+                    <div className="flex items-center gap-2">
+                      <Badge className={getSeverityColor(issue.severity)}>{issue.severity}</Badge>
+                      {user && issue.createdBy === user.id && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={(e) => handleDeleteIssue(issue.id, e)}
+                          className="h-8 w-8 p-0 hover:bg-red-100 hover:text-red-700"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      )}
+                    </div>
                   </div>
                   <div className="flex flex-wrap gap-2 mt-3">
                     <Badge variant="outline">{issue.category}</Badge>

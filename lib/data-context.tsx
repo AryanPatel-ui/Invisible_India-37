@@ -64,6 +64,7 @@ interface DataContextType {
   issues: Issue[]
   fundraisers: Fundraiser[]
   addIssue: (issue: Omit<Issue, "id" | "createdAt" | "upvotes" | "comments" | "solutions">) => void
+  deleteIssue: (issueId: string, userId: string) => boolean
   addSolution: (solution: Omit<Solution, "id" | "createdAt" | "upvotes">) => void
   addComment: (comment: Omit<Comment, "id" | "createdAt">) => void
   upvoteIssue: (issueId: string) => void
@@ -373,6 +374,17 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem("impact-issues", JSON.stringify(updatedIssues))
   }
 
+  const deleteIssue = (issueId: string, userId: string): boolean => {
+    const issue = issues.find((i) => i.id === issueId)
+    if (!issue || issue.createdBy !== userId) {
+      return false
+    }
+    const updatedIssues = issues.filter((i) => i.id !== issueId)
+    setIssues(updatedIssues)
+    localStorage.setItem("impact-issues", JSON.stringify(updatedIssues))
+    return true
+  }
+
   const addSolution = (solution: Omit<Solution, "id" | "createdAt" | "upvotes">) => {
     const newSolution: Solution = {
       ...solution,
@@ -445,6 +457,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         issues,
         fundraisers,
         addIssue,
+        deleteIssue,
         addSolution,
         addComment,
         upvoteIssue,

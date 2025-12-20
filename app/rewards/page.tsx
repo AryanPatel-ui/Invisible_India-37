@@ -9,7 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import Image from "next/image"
+import { Dialog, DialogContent, DialogHeader } from "@/components/ui/dialog"
+import { Trophy, Users, Award, X, CheckCircle, Calendar, MapPin, Clock } from "lucide-react"
 
 interface LeaderboardUser {
   id: string
@@ -102,51 +103,27 @@ const getRewardIcon = (icon: string) => {
   switch (icon) {
     case "badge":
       return (
-        <img
-          src="/images/road-repair-badge.png"
-          alt="Road Repair Badge"
-          className="w-12 h-12 object-contain icon-spin-hover"
-        />
+        <img src="/images/green-thumb-badge.png" alt="Badge" className="w-16 h-16 object-contain icon-spin-hover" />
       )
     case "star":
       return (
-        <img
-          src="/images/light-bringer-badge.png"
-          alt="Light Bringer Badge"
-          className="w-12 h-12 object-contain icon-spin-hover"
-        />
+        <img src="/images/light-bringer-badge.png" alt="Star" className="w-16 h-16 object-contain icon-spin-hover" />
       )
     case "zap":
-      return (
-        <img
-          src="/images/cleansweep-badge.png"
-          alt="Cleansweep Badge"
-          className="w-12 h-12 object-contain icon-spin-hover"
-        />
-      )
+      return <img src="/images/road-repair-badge.png" alt="Zap" className="w-16 h-16 object-contain icon-spin-hover" />
     case "gift":
-      return (
-        <img
-          src="/images/green-thumb-badge.png"
-          alt="Green Thumb Badge"
-          className="w-12 h-12 object-contain icon-spin-hover"
-        />
-      )
+      return <img src="/images/cleansweep-badge.png" alt="Gift" className="w-16 h-16 object-contain icon-spin-hover" />
     case "crown":
       return (
-        <img
-          src="/images/road-repair-badge.png"
-          alt="Road Repair Badge"
-          className="w-12 h-12 object-contain icon-spin-hover"
-        />
+        <img src="/images/light-bringer-badge.png" alt="Crown" className="w-16 h-16 object-contain icon-spin-hover" />
+      )
+    case "target":
+      return (
+        <img src="/images/green-thumb-badge.png" alt="Target" className="w-16 h-16 object-contain icon-spin-hover" />
       )
     default:
       return (
-        <img
-          src="/images/light-bringer-badge.png"
-          alt="Light Bringer Badge"
-          className="w-12 h-12 object-contain icon-spin-hover"
-        />
+        <img src="/images/road-repair-badge.png" alt="Award" className="w-16 h-16 object-contain icon-spin-hover" />
       )
   }
 }
@@ -248,13 +225,13 @@ export default function RewardsPage() {
   const getMedalIcon = (rank: number) => {
     switch (rank) {
       case 1:
-        return <img src="/images/trophy.png" alt="Trophy" className="w-6 h-6 text-[#FFD700]" />
+        return <Award className="w-6 h-6 text-[#FFD700]" />
       case 2:
-        return <img src="/images/medal.png" alt="Medal" className="w-6 h-6 text-[#C0C0C0]" />
+        return <Trophy className="w-6 h-6 text-[#C0C0C0]" />
       case 3:
-        return <img src="/images/medal.png" alt="Medal" className="w-6 h-6 text-[#CD7F32]" />
+        return <Users className="w-6 h-6 text-[#CD7F32]" />
       default:
-        return <img src="/images/award.png" alt="Award" className="w-6 h-6 text-[#5A6B4A]" />
+        return <X className="w-6 h-6 text-[#5A6B4A]" />
     }
   }
 
@@ -282,7 +259,7 @@ export default function RewardsPage() {
                 <Card className="bg-gradient-to-br from-[#FFD700] to-[#FFA500] border-none text-white">
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-3">
-                      <img src="/images/trophy.png" alt="Trophy" className="w-8 h-8" />
+                      <Trophy className="w-8 h-8 icon-spin" />
                       <div>
                         <div className="text-3xl font-bold">{userResolvedIssues.length}</div>
                         <div className="text-sm text-white/90">Issues Resolved</div>
@@ -293,7 +270,7 @@ export default function RewardsPage() {
                 <Card className="bg-gradient-to-br from-[#3D4A2C] to-[#5A6B4A] border-none text-white">
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-3">
-                      <img src="/images/users.png" alt="Users" className="w-8 h-8" />
+                      <Users className="w-8 h-8 icon-spin" />
                       <div>
                         <div className="text-3xl font-bold">
                           {userResolvedIssues.reduce((sum, issue) => sum + issue.estimatedImpact, 0)}
@@ -306,7 +283,7 @@ export default function RewardsPage() {
                 <Card className="bg-gradient-to-br from-[#C5D89D] to-[#A8B88A] border-none text-white">
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-3">
-                      <img src="/images/check-circle.png" alt="Check Circle" className="w-8 h-8" />
+                      <CheckCircle className="w-8 h-8 icon-spin" />
                       <div>
                         <div className="text-3xl font-bold">{user?.points || 0}</div>
                         <div className="text-sm text-white/90">Civic XP Earned</div>
@@ -317,7 +294,7 @@ export default function RewardsPage() {
                 <Card className="bg-gradient-to-br from-[#8B4513] to-[#A0522D] border-none text-white">
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-3">
-                      <img src="/images/award.png" alt="Award" className="w-8 h-8" />
+                      <Award className="w-8 h-8 icon-spin" />
                       <div>
                         <div className="text-3xl font-bold">{userResolvedIssues.length}</div>
                         <div className="text-sm text-white/90">Certificates</div>
@@ -328,15 +305,11 @@ export default function RewardsPage() {
               </div>
 
               {/* Achievement Certificates Grid */}
-              <div>
-                <h2 className="text-2xl font-bold text-[#1E1E1E] mb-4 flex items-center gap-2 font-serif">
-                  <img src="/images/medal.png" alt="Medal" className="w-6 h-6" />
-                  Your Achievement Certificates
-                </h2>
+              <div className="mt-8">
                 {userResolvedIssues.length === 0 ? (
                   <Card className="newspaper-card">
                     <CardContent className="py-12 text-center">
-                      <img src="/images/award.png" alt="Award" className="w-16 h-16 text-[#8B6F47] mx-auto mb-4" />
+                      <Award className="w-16 h-16 text-[#8B6F47] mx-auto mb-4" />
                       <h3 className="text-lg font-semibold text-[#1E1E1E] mb-2 font-serif">No Achievements Yet</h3>
                       <p className="text-[#5A5A5A]">Resolve civic issues to earn achievement certificates</p>
                     </CardContent>
@@ -352,7 +325,7 @@ export default function RewardsPage() {
                         <CardContent className="p-6">
                           <div className="flex justify-center mb-4">
                             <div className="relative w-24 h-24">
-                              <Image
+                              <img
                                 src={getAchievementBadge(issue.category) || "/placeholder.svg"}
                                 alt={issue.category}
                                 fill
@@ -362,22 +335,22 @@ export default function RewardsPage() {
                           </div>
                           <div className="text-center mb-4">
                             <Badge className="bg-[#3A5F0B] text-white mb-2 font-mono">
-                              <img src="/images/check-circle.png" alt="Check Circle" className="w-3 h-3 mr-1" />
+                              <CheckCircle className="w-3 h-3 mr-1" />
                               VERIFIED
                             </Badge>
                             <h3 className="font-bold text-[#1E1E1E] text-sm line-clamp-2 font-serif">{issue.title}</h3>
                           </div>
                           <div className="space-y-2 text-xs text-[#5A5A5A]">
                             <div className="flex items-center gap-2">
-                              <img src="/images/map-pin.png" alt="Map Pin" className="w-3 h-3" />
+                              <MapPin className="w-3 h-3" />
                               <span className="line-clamp-1">{issue.location}</span>
                             </div>
                             <div className="flex items-center gap-2">
-                              <img src="/images/users.png" alt="Users" className="w-3 h-3" />
+                              <Users className="w-3 h-3" />
                               <span>{issue.estimatedImpact} people helped</span>
                             </div>
                             <div className="flex items-center gap-2">
-                              <img src="/images/calendar.png" alt="Calendar" className="w-3 h-3" />
+                              <Calendar className="w-3 h-3" />
                               <span>{new Date(issue.resolvedAt!).toLocaleDateString()}</span>
                             </div>
                           </div>
@@ -394,7 +367,7 @@ export default function RewardsPage() {
               {/* All Community Achievements */}
               <div>
                 <h2 className="text-2xl font-bold text-[#1E1E1E] mb-4 flex items-center gap-2 font-serif">
-                  <img src="/images/star.png" alt="Star" className="w-6 h-6" />
+                  <Users className="w-6 h-6" />
                   Community Achievements
                 </h2>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -407,7 +380,7 @@ export default function RewardsPage() {
                       <CardContent className="p-6">
                         <div className="flex items-start gap-3 mb-3">
                           <div className="relative w-16 h-16 flex-shrink-0">
-                            <Image
+                            <img
                               src={getAchievementBadge(issue.category) || "/placeholder.svg"}
                               alt={issue.category}
                               fill
@@ -415,7 +388,7 @@ export default function RewardsPage() {
                             />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <Badge className="bg-[#3A5F0B] text-white text-xs mb-1 font-mono">RESOLVED</Badge>
+                            <Badge variant="outline">RESOLVED</Badge>
                             <h3 className="font-semibold text-[#1E1E1E] text-sm line-clamp-2 font-serif">
                               {issue.title}
                             </h3>
@@ -423,11 +396,11 @@ export default function RewardsPage() {
                         </div>
                         <div className="space-y-2 text-xs text-[#5A5A5A] mb-3">
                           <div className="flex items-center gap-2">
-                            <img src="/images/users.png" alt="Users" className="w-3 h-3" />
+                            <Users className="w-3 h-3" />
                             <span>{issue.estimatedImpact} people impacted</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <img src="/images/clock.png" alt="Clock" className="w-3 h-3" />
+                            <Clock className="w-3 h-3" />
                             <span>Resolved in {getDaysToResolve(issue.createdAt, issue.resolvedAt)} days</span>
                           </div>
                         </div>
@@ -446,7 +419,7 @@ export default function RewardsPage() {
               <Card className="bg-gradient-to-br from-[#C5D89D] to-[#A8B88A] border-none text-white">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <img src="/images/crown.png" alt="Crown" className="w-5 h-5" />
+                    <Award className="w-5 h-5" />
                     Your Stats
                   </CardTitle>
                 </CardHeader>
@@ -517,7 +490,7 @@ export default function RewardsPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-[#3D4A2C]">
-                    <img src="/images/users.png" alt="Users" className="w-5 h-5" />
+                    <Users className="w-5 h-5" />
                     All Contributors
                   </CardTitle>
                   <CardDescription>Complete ranking of community members</CardDescription>
@@ -570,35 +543,35 @@ export default function RewardsPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-[#3D4A2C]">
-                    <img src="/images/trending-up.png" alt="Trending Up" className="w-5 h-5" />
+                    <Trophy className="w-5 h-5" />
                     How to Earn Points
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="flex items-start gap-3 p-4 rounded-lg bg-[#F5F1E8]">
-                      <img src="/images/award.png" alt="Award" className="w-6 h-6 text-[#C5D89D] flex-shrink-0" />
+                      <Award className="w-6 h-6 text-[#C5D89D] flex-shrink-0" />
                       <div>
                         <div className="font-semibold text-[#3D4A2C] mb-1">Raise an Issue</div>
                         <div className="text-sm text-[#5A6B4A]">+50 points for each issue raised</div>
                       </div>
                     </div>
                     <div className="flex items-start gap-3 p-4 rounded-lg bg-[#F5F1E8]">
-                      <img src="/images/zap.png" alt="Zap" className="w-6 h-6 text-[#C5D89D] flex-shrink-0" />
+                      <CheckCircle className="w-6 h-6 text-[#C5D89D] flex-shrink-0" />
                       <div>
                         <div className="font-semibold text-[#3D4A2C] mb-1">Propose a Solution</div>
                         <div className="text-sm text-[#5A6B4A]">+75 points for each solution</div>
                       </div>
                     </div>
                     <div className="flex items-start gap-3 p-4 rounded-lg bg-[#F5F1E8]">
-                      <img src="/images/star.png" alt="Star" className="w-6 h-6 text-[#C5D89D] flex-shrink-0" />
+                      <Users className="w-6 h-6 text-[#C5D89D] flex-shrink-0" />
                       <div>
                         <div className="font-semibold text-[#3D4A2C] mb-1">Get Upvotes</div>
                         <div className="text-sm text-[#5A6B4A]">+10 points per upvote received</div>
                       </div>
                     </div>
                     <div className="flex items-start gap-3 p-4 rounded-lg bg-[#F5F1E8]">
-                      <img src="/images/gift.png" alt="Gift" className="w-6 h-6 text-[#C5D89D] flex-shrink-0" />
+                      <Users className="w-6 h-6 text-[#C5D89D] flex-shrink-0" />
                       <div>
                         <div className="font-semibold text-[#3D4A2C] mb-1">Create Fundraisers</div>
                         <div className="text-sm text-[#5A6B4A]">+100 points per fundraiser</div>
@@ -614,7 +587,7 @@ export default function RewardsPage() {
               <Card className="bg-gradient-to-br from-[#3D4A2C] to-[#5A6B4A] text-white border-none">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <img src="/images/gift.png" alt="Gift" className="w-5 h-5" />
+                    <Users className="w-5 h-5" />
                     Your Points Balance
                   </CardTitle>
                 </CardHeader>
@@ -714,18 +687,16 @@ export default function RewardsPage() {
 
         {/* Certificate Modal */}
         {selectedCertificate && (
-          <div open={!!selectedCertificate} onOpenChange={() => setSelectedCertificate(null)}>
-            <div className="max-w-4xl max-h-[90vh] overflow-y-auto bg-[#F5F1E8] border-4 border-[#8B6F47]">
-              <div className="relative p-8 bg-gradient-to-br from-[#F5F1E8] to-[#E8DFC4] border-8 border-double border-[#8B6F47]">
-                {/* Certificate Header */}
+          <Dialog open={!!selectedCertificate} onOpenChange={() => setSelectedCertificate(null)}>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-[#F5F1E8] border-4 border-[#8B6F47]">
+              <DialogHeader>
                 <div className="text-center mb-6 border-b-4 border-[#8B6F47] pb-6">
                   <div className="flex justify-center mb-4">
                     <div className="relative w-32 h-32">
-                      <Image
+                      <img
                         src={getAchievementBadge(selectedCertificate.category) || "/placeholder.svg"}
                         alt={selectedCertificate.category}
-                        fill
-                        className="object-contain"
+                        className="object-contain w-full h-full"
                       />
                     </div>
                   </div>
@@ -734,8 +705,10 @@ export default function RewardsPage() {
                     <span className="text-xl font-bold text-[#1E1E1E] font-mono">ACHIEVEMENT UNLOCKED</span>
                   </div>
                 </div>
+              </DialogHeader>
 
-                {/* Certificate Body */}
+              {/* Certificate Body */}
+              <div className="relative p-8 bg-gradient-to-br from-[#F5F1E8] to-[#E8DFC4] border-8 border-double border-[#8B6F47]">
                 <div className="space-y-4 mb-6">
                   <div className="text-center">
                     <p className="text-sm text-[#5A6B4A] uppercase tracking-wider mb-2">Presented To</p>
@@ -779,7 +752,7 @@ export default function RewardsPage() {
                         Community Validation:
                       </span>
                       <Badge className="bg-[#2E8B57] text-white">
-                        <img src="/images/check-circle.png" alt="Check Circle" className="w-4 h-4 mr-1" />
+                        <CheckCircle className="w-4 h-4 mr-1" />
                         VERIFIED
                       </Badge>
                     </div>
@@ -794,7 +767,7 @@ export default function RewardsPage() {
                   <div className="bg-[#2E8B57] text-white py-3 px-6 rounded text-center">
                     <div className="flex items-center justify-center gap-2">
                       <span className="text-lg font-bold uppercase tracking-wider">Status: Issue Closed</span>
-                      <img src="/images/check-circle.png" alt="Check Circle" className="w-6 h-6" />
+                      <CheckCircle className="w-6 h-6" />
                     </div>
                   </div>
                 </div>
@@ -803,7 +776,7 @@ export default function RewardsPage() {
                 <div className="grid grid-cols-3 gap-4 items-end border-t-4 border-[#2E8B57] pt-6">
                   <div className="flex justify-center">
                     <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#FFD700] to-[#FFA500] flex items-center justify-center border-4 border-white shadow-lg relative">
-                      <img src="/images/award.png" alt="Award" className="w-12 h-12 text-white" />
+                      <Award className="w-12 h-12 text-white" />
                       <div className="absolute -bottom-3 bg-[#CD7F32] text-white text-xs font-bold px-3 py-1 rounded">
                         OFFICIAL
                       </div>
@@ -830,8 +803,8 @@ export default function RewardsPage() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </DialogContent>
+          </Dialog>
         )}
       </div>
     </ProtectedRoute>

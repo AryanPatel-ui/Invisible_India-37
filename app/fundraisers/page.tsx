@@ -23,6 +23,14 @@ import {
 import { DollarSign, Plus, Calendar, Users, TrendingUp, Heart, Target } from "lucide-react"
 import type { Fundraiser } from "@/lib/data-context"
 
+const formatIndianRupees = (amount: number) => {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount)
+}
+
 export default function FundraisersPage() {
   const { user } = useAuth()
   const { fundraisers, addFundraiser, donateFundraiser } = useData()
@@ -127,7 +135,7 @@ export default function FundraisersPage() {
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="fundraiser-goal">Funding Goal ($)</Label>
+                      <Label htmlFor="fundraiser-goal">Funding Goal (₹)</Label>
                       <Input
                         id="fundraiser-goal"
                         type="number"
@@ -177,7 +185,7 @@ export default function FundraisersPage() {
               </CardHeader>
               <CardContent>
                 <div className="text-3xl font-bold text-[#3D4A2C]">
-                  ${fundraisers.reduce((sum, f) => sum + f.raised, 0).toLocaleString()}
+                  {formatIndianRupees(fundraisers.reduce((sum, f) => sum + f.raised, 0))}
                 </div>
                 <p className="text-xs text-[#5A6B4A] mt-1">Across all campaigns</p>
               </CardContent>
@@ -246,11 +254,13 @@ export default function FundraisersPage() {
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <div className="text-2xl font-bold text-[#3D4A2C]">${fundraiser.raised.toLocaleString()}</div>
+                          <div className="text-2xl font-bold text-[#3D4A2C]">
+                            {formatIndianRupees(fundraiser.raised)}
+                          </div>
                           <div className="text-xs text-[#5A6B4A]">raised</div>
                         </div>
                         <div>
-                          <div className="text-2xl font-bold text-[#3D4A2C]">${fundraiser.goal.toLocaleString()}</div>
+                          <div className="text-2xl font-bold text-[#3D4A2C]">{formatIndianRupees(fundraiser.goal)}</div>
                           <div className="text-xs text-[#5A6B4A]">goal</div>
                         </div>
                       </div>
@@ -304,14 +314,14 @@ export default function FundraisersPage() {
                     <Progress value={getProgressPercentage(selectedFundraiser.raised, selectedFundraiser.goal)} />
                     <div className="flex justify-between text-sm">
                       <span className="text-[#3D4A2C] font-semibold">
-                        ${selectedFundraiser.raised.toLocaleString()}
+                        {formatIndianRupees(selectedFundraiser.raised)}
                       </span>
-                      <span className="text-[#5A6B4A]">of ${selectedFundraiser.goal.toLocaleString()}</span>
+                      <span className="text-[#5A6B4A]">of {formatIndianRupees(selectedFundraiser.goal)}</span>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="donation-amount">Donation Amount ($)</Label>
+                    <Label htmlFor="donation-amount">Donation Amount (₹)</Label>
                     <Input
                       id="donation-amount"
                       type="number"
@@ -323,7 +333,7 @@ export default function FundraisersPage() {
                   </div>
 
                   <div className="grid grid-cols-4 gap-2">
-                    {[25, 50, 100, 250].map((amount) => (
+                    {[500, 1000, 2500, 5000].map((amount) => (
                       <Button
                         key={amount}
                         variant="outline"
@@ -331,7 +341,7 @@ export default function FundraisersPage() {
                         onClick={() => setDonationAmount(amount.toString())}
                         className="border-[#C5D89D] text-[#3D4A2C] hover:bg-[#C5D89D]"
                       >
-                        ${amount}
+                        ₹{amount}
                       </Button>
                     ))}
                   </div>
@@ -342,7 +352,7 @@ export default function FundraisersPage() {
                     className="w-full bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C] font-semibold"
                   >
                     <Heart className="w-4 h-4 mr-2" />
-                    Donate ${donationAmount || "0"}
+                    Donate {donationAmount ? formatIndianRupees(Number.parseFloat(donationAmount)) : "₹0"}
                   </Button>
                 </div>
               </>
