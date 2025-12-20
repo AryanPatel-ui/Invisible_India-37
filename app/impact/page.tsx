@@ -2,288 +2,363 @@
 
 import { useAuth } from "@/lib/auth-context"
 import { useData } from "@/lib/data-context"
+import { useRouter } from "next/navigation"
 import { NavBar } from "@/components/nav-bar"
+import { ProtectedRoute } from "@/components/protected-route"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Progress } from "@/components/ui/progress"
 import { Badge } from "@/components/ui/badge"
-import {
-  TrendingUp,
-  Award,
-  Users,
-  Heart,
-  Target,
-  Zap,
-  Calendar,
-  ArrowUp,
-  DollarSign,
-  AlertCircle,
-  Lightbulb,
-} from "lucide-react"
-import Link from "next/link"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Award, Users, CheckCircle2, MapPin, Calendar, Heart, Sparkles, TrendingUp, User } from "lucide-react"
+import Image from "next/image"
+import { useState } from "react"
+import type { Issue } from "@/lib/data-context"
 
 export default function ImpactPage() {
   const { user } = useAuth()
-  const { issues, fundraisers } = useData()
+  const { issues } = useData()
+  const router = useRouter()
+  const [selectedIssue, setSelectedIssue] = useState<Issue | null>(null)
 
+  const resolvedIssues = issues.filter((issue) => issue.status === "resolved")
+  const totalPeopleHelped = resolvedIssues.reduce((sum, issue) => sum + issue.estimatedImpact, 0)
+  const totalResolvedCount = resolvedIssues.length
+
+  // Personal stats
   const myIssues = issues.filter((issue) => issue.createdBy === user?.id)
-  const mySolutions = issues.flatMap((issue) => issue.solutions.filter((solution) => solution.createdBy === user?.id))
-  const myFundraisers = fundraisers.filter((f) => f.createdBy === user?.id)
+  const impactScore = user?.points || 0
 
-  const totalUpvotes = myIssues.reduce((sum, issue) => sum + issue.upvotes, 0)
-  const solutionUpvotes = mySolutions.reduce((sum, solution) => sum + solution.upvotes, 0)
-  const totalRaised = myFundraisers.reduce((sum, f) => sum + f.raised, 0)
-
-  const impactScore = (user?.points || 0) + totalUpvotes * 10 + solutionUpvotes * 15 + Math.floor(totalRaised / 100)
-
-  const recentIssues = issues.slice(0, 5)
-  const topContributors = [
-    { name: "Sarah Johnson", points: 2450, issues: 12 },
-    { name: "Mike Chen", points: 2180, issues: 10 },
-    { name: "Emma Wilson", points: 1890, issues: 9 },
-    { name: "Alex Martinez", points: 1650, issues: 8 },
-    { name: user?.name || "You", points: impactScore, issues: myIssues.length },
-  ].sort((a, b) => b.points - a.points)
-
-  const categoryStats = [
-    { name: "Water & Sanitation", count: issues.filter((i) => i.category === "Water & Sanitation").length },
-    { name: "Employment", count: issues.filter((i) => i.category === "Employment").length },
-    { name: "Environment", count: issues.filter((i) => i.category === "Environment").length },
-    { name: "Education", count: issues.filter((i) => i.category === "Education").length },
-    { name: "Health", count: issues.filter((i) => i.category === "Health").length },
-  ].sort((a, b) => b.count - a.count)
+  const handleUserClick = (userId: string) => {
+    router.push(`/profile?userId=${userId}`)
+  }
 
   return (
-    <div className="min-h-screen bg-[#F6F0D7]">
-      <NavBar />
+    <ProtectedRoute>
+      <div className="min-h-screen bg-gradient-to-br from-[#F6F0D7] via-[#F8F4E6] to-[#FFF9E5]">
+        <NavBar />
 
-      <main className="max-w-7xl mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-[#3D4A2C] text-balance">Your Impact Dashboard</h1>
-          <p className="text-[#5A6B4A] mt-1">Track your contributions and see the difference you're making</p>
-        </div>
+        <main className="max-w-7xl mx-auto px-4 py-12">
+          <div className="text-center mb-12">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <Sparkles className="w-10 h-10 text-[#C5D89D]" />
+              <h1 className="text-5xl font-bold text-[#3D4A2C] text-balance">Impact on Community</h1>
+              <Sparkles className="w-10 h-10 text-[#C5D89D]" />
+            </div>
+            <p className="text-[#5A6B4A] text-xl max-w-3xl mx-auto text-balance leading-relaxed">
+              Celebrating real change and positive impact across Indian communities.
+              <br />
+              Every resolved issue makes our cities better places to live.
+            </p>
 
-        {/* Impact Overview Cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <Card className="bg-gradient-to-br from-[#C5D89D] to-[#A8B88A] border-none text-white">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium flex items-center gap-2">
-                <Zap className="w-4 h-4" />
-                Impact Score
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">{impactScore.toLocaleString()}</div>
-              <p className="text-xs mt-1 text-white/80 flex items-center gap-1">
-                <ArrowUp className="w-3 h-3" />
-                Keep making a difference!
-              </p>
-            </CardContent>
-          </Card>
+            <div className="flex flex-wrap justify-center gap-6 mt-8">
+              <div className="bg-gradient-to-br from-[#6B8E4E] to-[#5A7A3E] text-white px-8 py-4 rounded-2xl shadow-lg">
+                <div className="text-4xl font-bold">{totalResolvedCount}</div>
+                <div className="text-sm text-white/90 mt-1">Issues Resolved</div>
+              </div>
+              <div className="bg-gradient-to-br from-[#C5D89D] to-[#A8B88A] text-[#3D4A2C] px-8 py-4 rounded-2xl shadow-lg">
+                <div className="text-4xl font-bold">{totalPeopleHelped.toLocaleString()}+</div>
+                <div className="text-sm text-[#3D4A2C]/80 mt-1">Citizens Helped</div>
+              </div>
+            </div>
+          </div>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-[#5A6B4A] flex items-center gap-2">
-                <AlertCircle className="w-4 h-4" />
-                Issues Raised
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-[#3D4A2C]">{myIssues.length}</div>
-              <p className="text-xs text-[#5A6B4A] mt-1">{totalUpvotes} total upvotes</p>
-            </CardContent>
-          </Card>
+          <div className="grid lg:grid-cols-4 gap-8">
+            <div className="lg:col-span-3">
+              <div className="mb-6">
+                <h2 className="text-3xl font-bold text-[#3D4A2C] flex items-center gap-3 mb-2">
+                  <CheckCircle2 className="w-8 h-8 text-[#6B8E4E]" />
+                  Community Success Stories
+                </h2>
+                <p className="text-[#5A6B4A]">Real problems solved by active citizens like you</p>
+              </div>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-[#5A6B4A] flex items-center gap-2">
-                <Lightbulb className="w-4 h-4" />
-                Solutions Proposed
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-[#3D4A2C]">{mySolutions.length}</div>
-              <p className="text-xs text-[#5A6B4A] mt-1">{solutionUpvotes} solution upvotes</p>
-            </CardContent>
-          </Card>
+              {resolvedIssues.length === 0 ? (
+                <Card className="border-2 border-[#C5D89D] text-center py-16">
+                  <CheckCircle2 className="w-20 h-20 mx-auto mb-4 text-[#C5D89D]" />
+                  <p className="font-medium text-xl text-[#3D4A2C]">No success stories yet</p>
+                  <p className="text-[#5A6B4A] mt-2">Be the first to resolve a community issue!</p>
+                </Card>
+              ) : (
+                <div className="grid md:grid-cols-2 gap-6">
+                  {resolvedIssues.map((issue) => (
+                    <Card
+                      key={issue.id}
+                      onClick={() => setSelectedIssue(issue)}
+                      className="group cursor-pointer overflow-hidden bg-white border-2 border-[#C5D89D]/40 hover:border-[#6B8E4E] hover:shadow-2xl hover-scale smooth-hover"
+                    >
+                      {issue.proofUrl && (
+                        <div className="relative h-48 w-full bg-gradient-to-br from-[#E8DFC4] to-[#F6F0D7] overflow-hidden">
+                          <Image
+                            src={issue.proofUrl || "/placeholder.svg"}
+                            alt={issue.title}
+                            fill
+                            className="object-cover group-hover:scale-110 transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                          <div className="absolute top-3 right-3">
+                            <Badge className="bg-[#6B8E4E] text-white shadow-lg border-2 border-white/50">
+                              <CheckCircle2 className="w-3 h-3 mr-1 icon-hover-spin" />
+                              Resolved
+                            </Badge>
+                          </div>
+                        </div>
+                      )}
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-[#5A6B4A] flex items-center gap-2">
-                <DollarSign className="w-4 h-4" />
-                Funds Raised
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-[#3D4A2C]">${totalRaised.toLocaleString()}</div>
-              <p className="text-xs text-[#5A6B4A] mt-1">{myFundraisers.length} fundraisers</p>
-            </CardContent>
-          </Card>
-        </div>
+                      <CardContent className="p-5">
+                        <h3 className="font-bold text-[#3D4A2C] text-lg mb-3 text-balance leading-tight line-clamp-2 group-hover:text-[#6B8E4E] transition-colors">
+                          {issue.title}
+                        </h3>
 
-        <div className="grid lg:grid-cols-3 gap-6">
-          {/* Left Column */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Recent Activity */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-[#3D4A2C]">
-                  <TrendingUp className="w-5 h-5" />
-                  Recent Community Issues
-                </CardTitle>
-                <CardDescription>Latest challenges raised by the community</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {recentIssues.map((issue) => (
-                  <Link key={issue.id} href="/issues">
-                    <div className="flex items-start gap-4 p-4 rounded-lg bg-[#F6F0D7] hover:bg-[#E8DFC4] transition-colors cursor-pointer">
-                      <div className="w-12 h-12 rounded-full bg-[#C5D89D] flex items-center justify-center flex-shrink-0">
-                        <AlertCircle className="w-6 h-6 text-[#3D4A2C]" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h4 className="font-semibold text-[#3D4A2C] text-sm mb-1">{issue.title}</h4>
-                        <p className="text-xs text-[#5A6B4A] mb-2 line-clamp-2">{issue.description}</p>
-                        <div className="flex items-center gap-3 text-xs text-[#5A6B4A]">
-                          <Badge variant="outline" className="text-xs">
+                        <div className="flex flex-wrap items-center gap-3 text-sm mb-3">
+                          <Badge variant="outline" className="font-medium">
                             {issue.category}
                           </Badge>
-                          <span className="flex items-center gap-1">
-                            <Heart className="w-3 h-3" />
-                            {issue.upvotes}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Lightbulb className="w-3 h-3" />
-                            {issue.solutions.length}
+                          <span className="flex items-center gap-1.5 text-[#6B8E4E] font-bold">
+                            <Users className="w-4 h-4 icon-hover-spin" />
+                            {issue.estimatedImpact.toLocaleString()}+ helped
                           </span>
                         </div>
+
+                        <div className="flex items-center justify-between text-xs text-[#5A6B4A] pt-3 border-t border-[#C5D89D]/30">
+                          <span className="flex items-center gap-1.5">
+                            <MapPin className="w-3 h-3 icon-hover-spin" />
+                            {issue.location.split(",")[0]}
+                          </span>
+                          {issue.resolvedAt && (
+                            <span className="flex items-center gap-1.5">
+                              <Calendar className="w-3 h-3 icon-hover-spin" />
+                              {new Date(issue.resolvedAt).toLocaleDateString("en-IN", {
+                                month: "short",
+                                year: "numeric",
+                              })}
+                            </span>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="lg:col-span-1 space-y-6">
+              <Card className="bg-gradient-to-br from-[#C5D89D] to-[#A8B88A] border-none text-white shadow-lg">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base flex items-center gap-2">
+                    <Award className="w-5 h-5" />
+                    Your Progress
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center">
+                    <div className="text-5xl font-bold mb-2">{user?.level || 1}</div>
+                    <p className="text-sm text-white/90 mb-3">Changemaker Level</p>
+                    <div className="bg-white/20 backdrop-blur rounded-lg p-3 space-y-1">
+                      <div className="flex justify-between text-sm">
+                        <span>Points</span>
+                        <span className="font-bold">{impactScore}</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span>Issues Raised</span>
+                        <span className="font-bold">{myIssues.length}</span>
                       </div>
                     </div>
-                  </Link>
-                ))}
-              </CardContent>
-            </Card>
-
-            {/* Category Breakdown */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-[#3D4A2C]">
-                  <Target className="w-5 h-5" />
-                  Issues by Category
-                </CardTitle>
-                <CardDescription>Distribution of community challenges</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {categoryStats.map((category) => (
-                  <div key={category.name} className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-[#3D4A2C] font-medium">{category.name}</span>
-                      <span className="text-[#5A6B4A]">{category.count} issues</span>
-                    </div>
-                    <Progress value={(category.count / issues.length) * 100} className="h-2" />
                   </div>
-                ))}
-              </CardContent>
-            </Card>
-          </div>
+                </CardContent>
+              </Card>
 
-          {/* Right Column */}
-          <div className="space-y-6">
-            {/* User Level Card */}
-            <Card className="bg-gradient-to-br from-[#3D4A2C] to-[#5A6B4A] text-white border-none">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Award className="w-5 h-5" />
-                  Your Level
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="text-center">
-                  <div className="text-5xl font-bold mb-2">{user?.level || 1}</div>
-                  <p className="text-sm text-white/80">Changemaker Level</p>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span>Progress to Level {(user?.level || 1) + 1}</span>
-                    <span>
-                      {user?.points || 0} / {((user?.level || 1) + 1) * 1000} pts
-                    </span>
-                  </div>
-                  <Progress
-                    value={((user?.points || 0) / (((user?.level || 1) + 1) * 1000)) * 100}
-                    className="h-2 bg-white/20"
-                  />
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Top Contributors */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-[#3D4A2C]">
-                  <Users className="w-5 h-5" />
-                  Top Contributors
-                </CardTitle>
-                <CardDescription>Leading changemakers this month</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {topContributors.slice(0, 5).map((contributor, index) => (
-                  <div key={index} className="flex items-center gap-3">
+              <Card className="shadow-lg border-2 border-[#C5D89D]/40">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base flex items-center gap-2 text-[#3D4A2C]">
+                    <TrendingUp className="w-5 h-5 text-[#6B8E4E]" />
+                    Top Contributors
+                  </CardTitle>
+                  <CardDescription className="text-xs">Leading changemakers this month</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {[
+                    { id: "user2", name: "Priya Sharma", points: 2450, rank: 1 },
+                    { id: "user3", name: "Rahul Deshmukh", points: 2180, rank: 2 },
+                    { id: "user4", name: "Anjali Reddy", points: 1890, rank: 3 },
+                    { id: "user5", name: "Vikram Patel", points: 1650, rank: 4 },
+                  ].map((contributor) => (
                     <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-                        index === 0
-                          ? "bg-[#FFD700] text-white"
-                          : index === 1
-                            ? "bg-[#C0C0C0] text-white"
-                            : index === 2
-                              ? "bg-[#CD7F32] text-white"
-                              : "bg-[#C5D89D] text-[#3D4A2C]"
-                      }`}
+                      key={contributor.rank}
+                      onClick={() => handleUserClick(contributor.id)}
+                      className="flex items-center gap-3 p-2 rounded-lg hover:bg-[#F6F0D7] transition-colors cursor-pointer"
                     >
-                      {index + 1}
+                      <div
+                        className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${
+                          contributor.rank === 1
+                            ? "bg-gradient-to-br from-[#FFD700] to-[#FFA500] text-white shadow-md"
+                            : contributor.rank === 2
+                              ? "bg-gradient-to-br from-[#C0C0C0] to-[#A0A0A0] text-white shadow-md"
+                              : contributor.rank === 3
+                                ? "bg-gradient-to-br from-[#CD7F32] to-[#B8621B] text-white shadow-md"
+                                : "bg-[#C5D89D] text-[#3D4A2C]"
+                        }`}
+                      >
+                        {contributor.rank}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="font-semibold text-[#3D4A2C] text-sm truncate">{contributor.name}</div>
+                        <div className="text-xs text-[#5A6B4A]">{contributor.points} points</div>
+                      </div>
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="font-medium text-[#3D4A2C] text-sm truncate">{contributor.name}</div>
-                      <div className="text-xs text-[#5A6B4A]">{contributor.issues} issues raised</div>
-                    </div>
-                    <div className="text-sm font-semibold text-[#3D4A2C]">{contributor.points.toLocaleString()}</div>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-
-            {/* Impact Timeline */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-[#3D4A2C]">
-                  <Calendar className="w-5 h-5" />
-                  Quick Stats
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-[#5A6B4A]">Total Community Issues</span>
-                  <span className="text-lg font-bold text-[#3D4A2C]">{issues.length}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-[#5A6B4A]">Total Solutions</span>
-                  <span className="text-lg font-bold text-[#3D4A2C]">
-                    {issues.reduce((sum, issue) => sum + issue.solutions.length, 0)}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-[#5A6B4A]">Active Fundraisers</span>
-                  <span className="text-lg font-bold text-[#3D4A2C]">{fundraisers.length}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-[#5A6B4A]">Funds Raised</span>
-                  <span className="text-lg font-bold text-[#3D4A2C]">
-                    ${fundraisers.reduce((sum, f) => sum + f.raised, 0).toLocaleString()}
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
+                  ))}
+                </CardContent>
+              </Card>
+            </div>
           </div>
-        </div>
-      </main>
-    </div>
+        </main>
+
+        <Dialog open={!!selectedIssue} onOpenChange={() => setSelectedIssue(null)}>
+          <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-white to-[#F6F0D7]">
+            {selectedIssue && (
+              <>
+                <DialogHeader>
+                  <div className="flex items-start justify-between gap-4 mb-4">
+                    <DialogTitle className="text-2xl text-[#3D4A2C] text-balance leading-tight flex-1">
+                      {selectedIssue.title}
+                    </DialogTitle>
+                    <Badge className="bg-[#6B8E4E] text-white">
+                      <CheckCircle2 className="w-4 h-4 mr-1" />
+                      Resolved
+                    </Badge>
+                  </div>
+                  <DialogDescription className="text-base text-[#5A6B4A] leading-relaxed">
+                    {selectedIssue.description}
+                  </DialogDescription>
+                </DialogHeader>
+
+                {selectedIssue.proofUrl && (
+                  <div className="relative h-64 w-full rounded-xl overflow-hidden shadow-lg my-4">
+                    <Image
+                      src={selectedIssue.proofUrl || "/placeholder.svg"}
+                      alt={selectedIssue.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+
+                <div className="space-y-6 mt-6">
+                  {/* Impact metrics */}
+                  <div className="grid grid-cols-2 gap-4">
+                    <Card className="bg-gradient-to-br from-[#C5D89D]/20 to-[#C5D89D]/10 border-[#C5D89D]">
+                      <CardContent className="pt-6">
+                        <div className="flex items-center gap-3">
+                          <Users className="w-8 h-8 text-[#6B8E4E]" />
+                          <div>
+                            <div className="text-2xl font-bold text-[#3D4A2C]">
+                              {selectedIssue.estimatedImpact.toLocaleString()}+
+                            </div>
+                            <div className="text-sm text-[#5A6B4A]">People Helped</div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-gradient-to-br from-[#C5D89D]/20 to-[#C5D89D]/10 border-[#C5D89D]">
+                      <CardContent className="pt-6">
+                        <div className="flex items-center gap-3">
+                          <Heart className="w-8 h-8 text-red-500" />
+                          <div>
+                            <div className="text-2xl font-bold text-[#3D4A2C]">{selectedIssue.upvotes}</div>
+                            <div className="text-sm text-[#5A6B4A]">Community Support</div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Location and authority */}
+                  <Card className="border-[#C5D89D]">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-base text-[#3D4A2C]">Issue Details</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="flex items-start gap-3">
+                        <MapPin className="w-5 h-5 text-[#6B8E4E] mt-0.5 flex-shrink-0" />
+                        <div>
+                          <div className="font-semibold text-[#3D4A2C] text-sm">Location</div>
+                          <div className="text-sm text-[#5A6B4A]">{selectedIssue.location}</div>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <Award className="w-5 h-5 text-[#6B8E4E] mt-0.5 flex-shrink-0" />
+                        <div>
+                          <div className="font-semibold text-[#3D4A2C] text-sm">Responsible Authority</div>
+                          <div className="text-sm text-[#5A6B4A]">{selectedIssue.responsibleAuthority}</div>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <Calendar className="w-5 h-5 text-[#6B8E4E] mt-0.5 flex-shrink-0" />
+                        <div>
+                          <div className="font-semibold text-[#3D4A2C] text-sm">Resolution Timeline</div>
+                          <div className="text-sm text-[#5A6B4A]">
+                            Raised on{" "}
+                            {new Date(selectedIssue.createdAt).toLocaleDateString("en-IN", {
+                              day: "numeric",
+                              month: "long",
+                              year: "numeric",
+                            })}
+                            {selectedIssue.resolvedAt && (
+                              <>
+                                {" • Resolved on "}
+                                {new Date(selectedIssue.resolvedAt).toLocaleDateString("en-IN", {
+                                  day: "numeric",
+                                  month: "long",
+                                  year: "numeric",
+                                })}
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-2 border-[#6B8E4E] bg-gradient-to-br from-[#C5D89D]/20 to-white">
+                    <CardHeader>
+                      <CardTitle className="text-lg text-[#3D4A2C] flex items-center gap-2">
+                        <Sparkles className="w-5 h-5 text-[#6B8E4E]" />
+                        Citizen Hero
+                      </CardTitle>
+                      <CardDescription>The person who brought this issue to light</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div
+                        onClick={() => {
+                          setSelectedIssue(null)
+                          handleUserClick(selectedIssue.createdBy)
+                        }}
+                        className="flex items-center gap-4 p-4 rounded-lg bg-white hover:shadow-lg transition-all cursor-pointer border-2 border-transparent hover:border-[#C5D89D]"
+                      >
+                        <Avatar className="h-16 w-16 ring-4 ring-[#C5D89D]">
+                          <AvatarFallback className="bg-gradient-to-br from-[#6B8E4E] to-[#5A7A3E] text-white text-xl">
+                            {selectedIssue.createdByName.charAt(0).toUpperCase()}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1">
+                          <div className="font-bold text-[#3D4A2C] text-lg flex items-center gap-2">
+                            {selectedIssue.createdByName}
+                            <User className="w-4 h-4 text-[#6B8E4E]" />
+                          </div>
+                          <div className="text-sm text-[#5A6B4A] mt-1">
+                            Raised this issue and helped improve the community
+                          </div>
+                          <Badge className="mt-2 bg-[#C5D89D] text-[#3D4A2C] hover:bg-[#A8B88A]">View Profile →</Badge>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </>
+            )}
+          </DialogContent>
+        </Dialog>
+      </div>
+    </ProtectedRoute>
   )
 }

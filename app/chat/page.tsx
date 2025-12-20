@@ -6,6 +6,7 @@ import { useState, useRef, useEffect } from "react"
 import { useAuth } from "@/lib/auth-context"
 import { useData } from "@/lib/data-context"
 import { NavBar } from "@/components/nav-bar"
+import { ProtectedRoute } from "@/components/protected-route"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
@@ -176,159 +177,161 @@ export default function ChatPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#F6F0D7]">
-      <NavBar />
+    <ProtectedRoute>
+      <div className="min-h-screen bg-[#F6F0D7]">
+        <NavBar />
 
-      <main className="max-w-5xl mx-auto px-4 py-8">
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#3D4A2C] text-balance flex items-center gap-2">
-            <Sparkles className="w-8 h-8 text-[#C5D89D]" />
-            AI Assistant
-          </h1>
-          <p className="text-[#5A6B4A] mt-1">Get help, insights, and guidance for making an impact</p>
-        </div>
+        <main className="max-w-5xl mx-auto px-4 py-8">
+          <div className="mb-6">
+            <h1 className="text-3xl font-bold text-[#3D4A2C] text-balance flex items-center gap-2">
+              <Sparkles className="w-8 h-8 text-[#C5D89D]" />
+              AI Assistant
+            </h1>
+            <p className="text-[#5A6B4A] mt-1">Get help, insights, and guidance for making an impact</p>
+          </div>
 
-        <Card className="mb-4">
-          <CardContent className="p-6">
-            {/* Messages */}
-            <div className="space-y-4 mb-6 max-h-[60vh] overflow-y-auto">
-              {messages.map((message) => (
-                <div
-                  key={message.id}
-                  className={`flex gap-3 ${message.role === "user" ? "justify-end" : "justify-start"}`}
-                >
-                  {message.role === "assistant" && (
+          <Card className="mb-4">
+            <CardContent className="p-6">
+              {/* Messages */}
+              <div className="space-y-4 mb-6 max-h-[60vh] overflow-y-auto">
+                {messages.map((message) => (
+                  <div
+                    key={message.id}
+                    className={`flex gap-3 ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                  >
+                    {message.role === "assistant" && (
+                      <div className="w-10 h-10 rounded-full bg-[#C5D89D] flex items-center justify-center flex-shrink-0">
+                        <Bot className="w-6 h-6 text-[#3D4A2C]" />
+                      </div>
+                    )}
+                    <div
+                      className={`max-w-[80%] rounded-2xl px-4 py-3 ${
+                        message.role === "user"
+                          ? "bg-[#C5D89D] text-[#3D4A2C]"
+                          : "bg-white border border-[#C5D89D] text-[#3D4A2C]"
+                      }`}
+                    >
+                      <p className="text-sm leading-relaxed">{message.content}</p>
+                      <span className="text-xs opacity-60 mt-1 block">
+                        {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                      </span>
+                    </div>
+                    {message.role === "user" && (
+                      <div className="w-10 h-10 rounded-full bg-[#3D4A2C] flex items-center justify-center flex-shrink-0">
+                        <User className="w-6 h-6 text-white" />
+                      </div>
+                    )}
+                  </div>
+                ))}
+
+                {isTyping && (
+                  <div className="flex gap-3 justify-start">
                     <div className="w-10 h-10 rounded-full bg-[#C5D89D] flex items-center justify-center flex-shrink-0">
                       <Bot className="w-6 h-6 text-[#3D4A2C]" />
                     </div>
-                  )}
-                  <div
-                    className={`max-w-[80%] rounded-2xl px-4 py-3 ${
-                      message.role === "user"
-                        ? "bg-[#C5D89D] text-[#3D4A2C]"
-                        : "bg-white border border-[#C5D89D] text-[#3D4A2C]"
-                    }`}
-                  >
-                    <p className="text-sm leading-relaxed">{message.content}</p>
-                    <span className="text-xs opacity-60 mt-1 block">
-                      {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                    </span>
-                  </div>
-                  {message.role === "user" && (
-                    <div className="w-10 h-10 rounded-full bg-[#3D4A2C] flex items-center justify-center flex-shrink-0">
-                      <User className="w-6 h-6 text-white" />
+                    <div className="bg-white border border-[#C5D89D] rounded-2xl px-4 py-3">
+                      <div className="flex gap-1">
+                        <div className="w-2 h-2 bg-[#C5D89D] rounded-full animate-bounce" />
+                        <div className="w-2 h-2 bg-[#C5D89D] rounded-full animate-bounce [animation-delay:0.2s]" />
+                        <div className="w-2 h-2 bg-[#C5D89D] rounded-full animate-bounce [animation-delay:0.4s]" />
+                      </div>
                     </div>
-                  )}
-                </div>
-              ))}
+                  </div>
+                )}
+                <div ref={messagesEndRef} />
+              </div>
 
-              {isTyping && (
-                <div className="flex gap-3 justify-start">
-                  <div className="w-10 h-10 rounded-full bg-[#C5D89D] flex items-center justify-center flex-shrink-0">
-                    <Bot className="w-6 h-6 text-[#3D4A2C]" />
-                  </div>
-                  <div className="bg-white border border-[#C5D89D] rounded-2xl px-4 py-3">
-                    <div className="flex gap-1">
-                      <div className="w-2 h-2 bg-[#C5D89D] rounded-full animate-bounce" />
-                      <div className="w-2 h-2 bg-[#C5D89D] rounded-full animate-bounce [animation-delay:0.2s]" />
-                      <div className="w-2 h-2 bg-[#C5D89D] rounded-full animate-bounce [animation-delay:0.4s]" />
-                    </div>
+              {/* Suggested Questions */}
+              {messages.length === 1 && (
+                <div className="mb-4">
+                  <p className="text-sm text-[#5A6B4A] mb-3">Suggested questions:</p>
+                  <div className="flex flex-wrap gap-2">
+                    {suggestedQuestions.map((question, index) => (
+                      <Badge
+                        key={index}
+                        variant="outline"
+                        className="cursor-pointer hover:bg-[#C5D89D] transition-colors py-2 px-3"
+                        onClick={() => {
+                          setInput(question)
+                          handleSend()
+                        }}
+                      >
+                        {question}
+                      </Badge>
+                    ))}
                   </div>
                 </div>
               )}
-              <div ref={messagesEndRef} />
-            </div>
 
-            {/* Suggested Questions */}
-            {messages.length === 1 && (
-              <div className="mb-4">
-                <p className="text-sm text-[#5A6B4A] mb-3">Suggested questions:</p>
-                <div className="flex flex-wrap gap-2">
-                  {suggestedQuestions.map((question, index) => (
-                    <Badge
-                      key={index}
-                      variant="outline"
-                      className="cursor-pointer hover:bg-[#C5D89D] transition-colors py-2 px-3"
-                      onClick={() => {
-                        setInput(question)
-                        handleSend()
-                      }}
-                    >
-                      {question}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Input Area */}
-            <div className="flex gap-2">
-              <Textarea
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={handleKeyPress}
-                placeholder="Ask me anything about ImpactHub..."
-                className="min-h-[60px] resize-none"
-                rows={2}
-              />
-              <Button
-                onClick={handleSend}
-                disabled={!input.trim() || isTyping}
-                className="bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C] px-6 flex-shrink-0"
-              >
-                <Send className="w-5 h-5" />
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Quick Stats */}
-        <div className="grid sm:grid-cols-3 gap-4">
-          <Card className="bg-white/60 backdrop-blur-sm">
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#C5D89D] flex items-center justify-center">
-                  <AlertCircle className="w-5 h-5 text-[#3D4A2C]" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-[#3D4A2C]">{issues.length}</div>
-                  <div className="text-sm text-[#5A6B4A]">Active Issues</div>
-                </div>
+              {/* Input Area */}
+              <div className="flex gap-2">
+                <Textarea
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={handleKeyPress}
+                  placeholder="Ask me anything about ImpactHub..."
+                  className="min-h-[60px] resize-none"
+                  rows={2}
+                />
+                <Button
+                  onClick={handleSend}
+                  disabled={!input.trim() || isTyping}
+                  className="bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C] px-6 flex-shrink-0"
+                >
+                  <Send className="w-5 h-5" />
+                </Button>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="bg-white/60 backdrop-blur-sm">
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#C5D89D] flex items-center justify-center">
-                  <Lightbulb className="w-5 h-5 text-[#3D4A2C]" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-[#3D4A2C]">
-                    {issues.reduce((sum, issue) => sum + issue.solutions.length, 0)}
+          {/* Quick Stats */}
+          <div className="grid sm:grid-cols-3 gap-4">
+            <Card className="bg-white/60 backdrop-blur-sm">
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#C5D89D] flex items-center justify-center">
+                    <AlertCircle className="w-5 h-5 text-[#3D4A2C]" />
                   </div>
-                  <div className="text-sm text-[#5A6B4A]">Solutions Proposed</div>
+                  <div>
+                    <div className="text-2xl font-bold text-[#3D4A2C]">{issues.length}</div>
+                    <div className="text-sm text-[#5A6B4A]">Active Issues</div>
+                  </div>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
 
-          <Card className="bg-white/60 backdrop-blur-sm">
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#C5D89D] flex items-center justify-center">
-                  <TrendingUp className="w-5 h-5 text-[#3D4A2C]" />
+            <Card className="bg-white/60 backdrop-blur-sm">
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#C5D89D] flex items-center justify-center">
+                    <Lightbulb className="w-5 h-5 text-[#3D4A2C]" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-[#3D4A2C]">
+                      {issues.reduce((sum, issue) => sum + issue.solutions.length, 0)}
+                    </div>
+                    <div className="text-sm text-[#5A6B4A]">Solutions Proposed</div>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-2xl font-bold text-[#3D4A2C]">{fundraisers.length}</div>
-                  <div className="text-sm text-[#5A6B4A]">Active Fundraisers</div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white/60 backdrop-blur-sm">
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#C5D89D] flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-[#3D4A2C]" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-[#3D4A2C]">{fundraisers.length}</div>
+                    <div className="text-sm text-[#5A6B4A]">Active Fundraisers</div>
+                  </div>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </main>
-    </div>
+              </CardContent>
+            </Card>
+          </div>
+        </main>
+      </div>
+    </ProtectedRoute>
   )
 }

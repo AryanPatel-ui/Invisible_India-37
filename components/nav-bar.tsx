@@ -3,7 +3,7 @@
 import { useAuth } from "@/lib/auth-context"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Menu, X, User, TrendingUp, AlertCircle, Award, DollarSign, MessageCircle } from "lucide-react"
+import { Menu, X, User, TrendingUp, AlertCircle, Award, DollarSign, MessageCircle, LogOut } from "lucide-react"
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -70,6 +70,7 @@ export function NavBar() {
               size="sm"
               className="border-[#3D4A2C] text-[#3D4A2C] hover:bg-[#3D4A2C] hover:text-white bg-transparent"
             >
+              <LogOut className="w-4 h-4 mr-2" />
               Logout
             </Button>
           </div>
@@ -120,6 +121,7 @@ export function NavBar() {
                 }}
                 className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-[#5A6B4A] hover:bg-[#C5D89D]"
               >
+                <LogOut className="w-5 h-5" />
                 Logout
               </button>
             </div>

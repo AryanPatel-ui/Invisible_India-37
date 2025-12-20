@@ -6,11 +6,9 @@ import { useAuth } from "@/lib/auth-context"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Heart, Users, TrendingUp, Sparkles } from "lucide-react"
 
 export default function HomePage() {
   const { user, login, signup, isLoading } = useAuth()
@@ -59,150 +57,225 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#F6F0D7] via-[#E8DFC4] to-[#C5D89D]">
-      <div className="container mx-auto px-4 py-8 lg:py-16">
-        <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-          {/* Left side - Hero content */}
+    <div className="min-h-screen bg-background">
+      {/* Newspaper masthead */}
+      <div className="border-b-4 border-double border-primary bg-background">
+        <div className="container mx-auto px-4 py-6">
+          <div className="text-center space-y-2">
+            <div className="flex items-center justify-center gap-4 mb-2">
+              <div className="h-px flex-1 bg-primary" />
+              <div className="text-xs font-mono tracking-widest text-muted-foreground">EST. 2025</div>
+              <div className="h-px flex-1 bg-primary" />
+            </div>
+            <h1 className="text-5xl md:text-7xl font-headline font-black text-foreground tracking-tight">
+              THE CIVIC GAZETTE
+            </h1>
+            <div className="text-sm font-mono text-muted-foreground tracking-wide">
+              Official Record of Public Infrastructure Issues • Government Verified
+            </div>
+            <div className="flex items-center justify-center gap-4 mt-2">
+              <div className="h-px flex-1 bg-primary" />
+              <div className="text-xs font-mono text-muted-foreground">ISSUE NO. 1 • VOLUME 1</div>
+              <div className="h-px flex-1 bg-primary" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 py-12">
+        <div className="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
+          {/* Left side - Newspaper content */}
           <div className="space-y-8">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 rounded-full text-sm font-medium text-[#3D4A2C] backdrop-blur-sm">
-                <Sparkles className="w-4 h-4 text-[#C5D89D]" />
-                Join the movement
+            {/* Lead story */}
+            <div className="border-4 border-double border-primary p-6 bg-card">
+              <div className="text-xs font-mono tracking-widest text-primary mb-2">BREAKING NEWS</div>
+              <h2 className="text-4xl font-headline font-black text-foreground leading-tight mb-4">
+                Citizens Unite to Fix Infrastructure Issues
+              </h2>
+              <div className="newspaper-article space-y-3 text-base text-foreground/90">
+                <p>
+                  A revolutionary platform enables citizens across India to report civic infrastructure problems with
+                  proof and accountability. From potholes to street lights, every issue is documented and tracked until
+                  resolution.
+                </p>
+                <p>
+                  The platform has already facilitated the resolution of over 10,000 issues, with active participation
+                  from 5,000+ changemakers who have collectively raised more than ₹2 Crores for community improvements.
+                </p>
               </div>
-
-              <h1 className="text-5xl lg:text-6xl font-bold text-[#3D4A2C] leading-tight text-balance">
-                Make a Real Impact on Society
-              </h1>
-
-              <p className="text-lg lg:text-xl text-[#5A6B4A] leading-relaxed text-pretty">
-                Join a community of changemakers raising issues, contributing solutions, and earning rewards for making
-                the world a better place.
-              </p>
             </div>
 
-            <div className="grid sm:grid-cols-3 gap-6">
-              <div className="flex flex-col items-center text-center p-6 bg-white/60 rounded-2xl backdrop-blur-sm">
-                <div className="w-12 h-12 bg-[#C5D89D] rounded-full flex items-center justify-center mb-3">
-                  <Heart className="w-6 h-6 text-[#3D4A2C]" />
+            {/* Statistics boxes */}
+            <div className="grid grid-cols-3 gap-4">
+              <div className="border-2 border-primary p-4 text-center bg-card">
+                <div className="text-3xl font-headline font-black text-primary">10K+</div>
+                <div className="text-xs font-mono uppercase tracking-wide text-muted-foreground mt-1">
+                  Issues Raised
                 </div>
-                <div className="text-2xl font-bold text-[#3D4A2C]">10K+</div>
-                <div className="text-sm text-[#5A6B4A]">Issues Raised</div>
               </div>
-
-              <div className="flex flex-col items-center text-center p-6 bg-white/60 rounded-2xl backdrop-blur-sm">
-                <div className="w-12 h-12 bg-[#C5D89D] rounded-full flex items-center justify-center mb-3">
-                  <Users className="w-6 h-6 text-[#3D4A2C]" />
+              <div className="border-2 border-primary p-4 text-center bg-card">
+                <div className="text-3xl font-headline font-black text-primary">5K+</div>
+                <div className="text-xs font-mono uppercase tracking-wide text-muted-foreground mt-1">
+                  Active Citizens
                 </div>
-                <div className="text-2xl font-bold text-[#3D4A2C]">5K+</div>
-                <div className="text-sm text-[#5A6B4A]">Active Users</div>
               </div>
+              <div className="border-2 border-primary p-4 text-center bg-card">
+                <div className="text-3xl font-headline font-black text-primary">₹2Cr+</div>
+                <div className="text-xs font-mono uppercase tracking-wide text-muted-foreground mt-1">Funds Raised</div>
+              </div>
+            </div>
 
-              <div className="flex flex-col items-center text-center p-6 bg-white/60 rounded-2xl backdrop-blur-sm">
-                <div className="w-12 h-12 bg-[#C5D89D] rounded-full flex items-center justify-center mb-3">
-                  <TrendingUp className="w-6 h-6 text-[#3D4A2C]" />
-                </div>
-                <div className="text-2xl font-bold text-[#3D4A2C]">$2M+</div>
-                <div className="text-sm text-[#5A6B4A]">Funds Raised</div>
+            {/* Call to action box */}
+            <div className="border-4 border-primary bg-primary/5 p-6">
+              <div className="text-center space-y-3">
+                <div className="text-xs font-mono tracking-widest text-primary mb-2">PUBLIC NOTICE</div>
+                <h3 className="text-2xl font-headline font-black text-foreground">Join the Movement</h3>
+                <p className="text-sm text-foreground/80 max-w-md mx-auto">
+                  Every citizen has the power to improve their community. Report issues, propose solutions, and earn
+                  recognition for your contributions to society.
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Right side - Auth forms */}
-          <div className="flex justify-center lg:justify-end">
-            <Card className="w-full max-w-md border-none shadow-2xl bg-white/95 backdrop-blur-sm">
-              <CardHeader>
-                <CardTitle className="text-2xl text-[#3D4A2C]">Welcome to ImpactHub</CardTitle>
-                <CardDescription>Start making a difference today</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Tabs defaultValue="login" className="w-full">
-                  <TabsList className="grid w-full grid-cols-2 mb-6">
-                    <TabsTrigger value="login">Login</TabsTrigger>
-                    <TabsTrigger value="signup">Sign Up</TabsTrigger>
-                  </TabsList>
+          {/* Right side - Registration form */}
+          <div className="lg:sticky lg:top-8">
+            <div className="border-4 border-double border-primary bg-card p-6">
+              <div className="text-center mb-6">
+                <div className="text-xs font-mono tracking-widest text-primary mb-2">OFFICIAL REGISTRATION</div>
+                <h2 className="text-2xl font-headline font-black text-foreground">Citizen Access Portal</h2>
+                <p className="text-sm text-muted-foreground mt-2">Begin your journey as a civic changemaker</p>
+              </div>
 
-                  <TabsContent value="login">
-                    <form onSubmit={handleLogin} className="space-y-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="login-email">Email</Label>
-                        <Input
-                          id="login-email"
-                          type="email"
-                          placeholder="you@example.com"
-                          value={loginEmail}
-                          onChange={(e) => setLoginEmail(e.target.value)}
-                          required
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="login-password">Password</Label>
-                        <Input
-                          id="login-password"
-                          type="password"
-                          placeholder="••••••••"
-                          value={loginPassword}
-                          onChange={(e) => setLoginPassword(e.target.value)}
-                          required
-                        />
-                      </div>
-                      {error && <p className="text-sm text-red-600">{error}</p>}
-                      <Button
-                        type="submit"
-                        className="w-full bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C] font-semibold"
-                      >
-                        Login
-                      </Button>
-                    </form>
-                  </TabsContent>
+              <Tabs defaultValue="login" className="w-full">
+                <TabsList className="grid w-full grid-cols-2 mb-6 bg-secondary border border-primary">
+                  <TabsTrigger value="login" className="font-mono text-xs tracking-wide">
+                    SIGN IN
+                  </TabsTrigger>
+                  <TabsTrigger value="signup" className="font-mono text-xs tracking-wide">
+                    REGISTER
+                  </TabsTrigger>
+                </TabsList>
 
-                  <TabsContent value="signup">
-                    <form onSubmit={handleSignup} className="space-y-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="signup-name">Full Name</Label>
-                        <Input
-                          id="signup-name"
-                          type="text"
-                          placeholder="John Doe"
-                          value={signupName}
-                          onChange={(e) => setSignupName(e.target.value)}
-                          required
-                        />
+                <TabsContent value="login">
+                  <form onSubmit={handleLogin} className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="login-email" className="font-mono text-xs tracking-wide uppercase">
+                        Email Address
+                      </Label>
+                      <Input
+                        id="login-email"
+                        type="email"
+                        placeholder="citizen@example.com"
+                        value={loginEmail}
+                        onChange={(e) => setLoginEmail(e.target.value)}
+                        className="border-2 border-primary font-body"
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="login-password" className="font-mono text-xs tracking-wide uppercase">
+                        Password
+                      </Label>
+                      <Input
+                        id="login-password"
+                        type="password"
+                        placeholder="••••••••"
+                        value={loginPassword}
+                        onChange={(e) => setLoginPassword(e.target.value)}
+                        className="border-2 border-primary font-body"
+                        required
+                      />
+                    </div>
+                    {error && (
+                      <div className="border-2 border-destructive bg-destructive/10 p-3">
+                        <p className="text-sm font-mono text-destructive">{error}</p>
                       </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="signup-email">Email</Label>
-                        <Input
-                          id="signup-email"
-                          type="email"
-                          placeholder="you@example.com"
-                          value={signupEmail}
-                          onChange={(e) => setSignupEmail(e.target.value)}
-                          required
-                        />
+                    )}
+                    <Button
+                      type="submit"
+                      className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-mono text-sm tracking-wide uppercase border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(30,30,30,1)]"
+                    >
+                      Enter Portal
+                    </Button>
+                  </form>
+                </TabsContent>
+
+                <TabsContent value="signup">
+                  <form onSubmit={handleSignup} className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="signup-name" className="font-mono text-xs tracking-wide uppercase">
+                        Full Name
+                      </Label>
+                      <Input
+                        id="signup-name"
+                        type="text"
+                        placeholder="Your Name"
+                        value={signupName}
+                        onChange={(e) => setSignupName(e.target.value)}
+                        className="border-2 border-primary font-body"
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="signup-email" className="font-mono text-xs tracking-wide uppercase">
+                        Email Address
+                      </Label>
+                      <Input
+                        id="signup-email"
+                        type="email"
+                        placeholder="citizen@example.com"
+                        value={signupEmail}
+                        onChange={(e) => setSignupEmail(e.target.value)}
+                        className="border-2 border-primary font-body"
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="signup-password" className="font-mono text-xs tracking-wide uppercase">
+                        Password
+                      </Label>
+                      <Input
+                        id="signup-password"
+                        type="password"
+                        placeholder="••••••••"
+                        value={signupPassword}
+                        onChange={(e) => setSignupPassword(e.target.value)}
+                        className="border-2 border-primary font-body"
+                        required
+                      />
+                    </div>
+                    {error && (
+                      <div className="border-2 border-destructive bg-destructive/10 p-3">
+                        <p className="text-sm font-mono text-destructive">{error}</p>
                       </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="signup-password">Password</Label>
-                        <Input
-                          id="signup-password"
-                          type="password"
-                          placeholder="••••••••"
-                          value={signupPassword}
-                          onChange={(e) => setSignupPassword(e.target.value)}
-                          required
-                        />
-                      </div>
-                      {error && <p className="text-sm text-red-600">{error}</p>}
-                      <Button
-                        type="submit"
-                        className="w-full bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C] font-semibold"
-                      >
-                        Sign Up
-                      </Button>
-                    </form>
-                  </TabsContent>
-                </Tabs>
-              </CardContent>
-            </Card>
+                    )}
+                    <Button
+                      type="submit"
+                      className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-mono text-sm tracking-wide uppercase border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(30,30,30,1)]"
+                    >
+                      Register as Citizen
+                    </Button>
+                  </form>
+                </TabsContent>
+              </Tabs>
+
+              <div className="mt-6 pt-6 border-t-2 border-dashed border-primary">
+                <p className="text-xs text-center font-mono text-muted-foreground">
+                  By registering, you agree to contribute to public welfare and civic improvement
+                </p>
+              </div>
+            </div>
           </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="border-t-4 border-double border-primary mt-12 py-6 bg-background">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-xs font-mono text-muted-foreground tracking-wide">
+            Published for the Public Good • All Issues Verified and Documented • {new Date().getFullYear()}
+          </p>
         </div>
       </div>
     </div>

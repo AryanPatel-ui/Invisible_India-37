@@ -1,18 +1,38 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Playfair_Display, Merriweather, Courier_Prime } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { AuthProvider } from "@/lib/auth-context"
 import { DataProvider } from "@/lib/data-context"
 import "./globals.css"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+// Newspaper headline font
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-headline",
+  display: "swap",
+})
+
+// Newspaper body font
+const merriweather = Merriweather({
+  subsets: ["latin"],
+  weight: ["300", "400", "700", "900"],
+  variable: "--font-body",
+  display: "swap",
+})
+
+// Typewriter/monospace font for official stamps and codes
+const courierPrime = Courier_Prime({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-mono",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
-  title: "ImpactHub - Make a Real Impact on Society",
+  title: "Civic Gazette - Official Public Issues Record",
   description:
-    "Join a community of changemakers raising issues, contributing solutions, and earning rewards for making the world a better place.",
+    "Official community gazette for reporting and resolving civic infrastructure issues. Government-verified records and public accountability.",
   generator: "v0.app",
   icons: {
     icon: [
@@ -39,8 +59,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
+    <html lang="en" className={`${playfair.variable} ${merriweather.variable} ${courierPrime.variable}`}>
+      <body className={`font-body antialiased`}>
         <AuthProvider>
           <DataProvider>{children}</DataProvider>
         </AuthProvider>
