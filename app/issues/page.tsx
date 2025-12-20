@@ -186,19 +186,21 @@ export default function IssuesPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-[#F6F0D7]">
+      <div className="min-h-screen bg-background">
         <NavBar />
 
         <main className="max-w-7xl mx-auto px-4 py-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
             <div>
-              <h1 className="text-3xl font-bold text-[#3D4A2C] text-balance">Civic Issues</h1>
-              <p className="text-[#5A6B4A] mt-1">Report local problems with proof and accountability</p>
+              <h1 className="text-3xl font-headline font-black text-foreground">Civic Issues</h1>
+              <p className="text-muted-foreground mt-1 font-body">
+                Report local problems with proof and accountability
+              </p>
             </div>
 
             <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
               <DialogTrigger asChild>
-                <Button className="bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C] font-semibold">
+                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-mono uppercase tracking-wide border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(30,30,30,1)]">
                   <Plus className="w-4 h-4 mr-2" />
                   Report Issue
                 </Button>
@@ -329,7 +331,7 @@ export default function IssuesPage() {
                   </div>
                   <Button
                     onClick={handleCreateIssue}
-                    className="w-full bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C] font-semibold"
+                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-mono uppercase tracking-wide border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(30,30,30,1)]"
                     disabled={
                       !newIssue.title || !newIssue.description || !newIssue.location || !newIssue.responsibleAuthority
                     }
@@ -346,7 +348,7 @@ export default function IssuesPage() {
               variant={showFixable30Days ? "default" : "outline"}
               size="sm"
               onClick={() => setShowFixable30Days(!showFixable30Days)}
-              className={showFixable30Days ? "bg-[#C5D89D] text-[#3D4A2C] hover:bg-[#A8B88A]" : ""}
+              className={showFixable30Days ? "bg-primary text-primary-foreground hover:bg-primary/90" : ""}
             >
               <Clock className="w-4 h-4 mr-2" />
               Fixable in 30 Days
@@ -396,7 +398,7 @@ export default function IssuesPage() {
                   <div className="flex justify-between items-start gap-4">
                     <div className="flex-1">
                       <div className="flex items-start gap-2 mb-2">
-                        <CardTitle className="text-xl text-[#3D4A2C]">{issue.title}</CardTitle>
+                        <CardTitle className="text-xl text-foreground">{issue.title}</CardTitle>
                         {issue.fixableIn30Days && (
                           <Badge className="bg-green-100 text-green-800 text-xs">
                             <Clock className="w-3 h-3 mr-1 icon-hover-spin" />
@@ -426,28 +428,28 @@ export default function IssuesPage() {
                       {getStatusIcon(issue.status)}
                       <span className="ml-1">{issue.status}</span>
                     </Badge>
-                    <div className="flex items-center gap-1 text-sm text-[#5A6B4A]">
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground">
                       <MapPin className="w-4 h-4" />
                       {issue.location}
                     </div>
-                    <div className="flex items-center gap-1 text-sm text-[#5A6B4A]">
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground">
                       <Users className="w-4 h-4" />
                       {issue.estimatedImpact} affected
                     </div>
                   </div>
-                  <p className="text-xs text-[#5A6B4A] mt-2">
+                  <p className="text-xs text-muted-foreground mt-2">
                     <strong>Authority:</strong> {issue.responsibleAuthority}
                   </p>
                 </CardHeader>
                 <CardContent>
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4 text-sm text-[#5A6B4A]">
+                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
                       <button
                         onClick={(e) => {
                           e.stopPropagation()
                           upvoteIssue(issue.id)
                         }}
-                        className="flex items-center gap-1 hover:text-[#3D4A2C] transition-colors"
+                        className="flex items-center gap-1 hover:text-foreground transition-colors"
                       >
                         <ThumbsUp className="w-4 h-4" />
                         {issue.upvotes}
@@ -461,7 +463,7 @@ export default function IssuesPage() {
                         {issue.comments.length} comments
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-[#5A6B4A]">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
                       <Calendar className="w-3 h-3" />
                       {new Date(issue.createdAt).toLocaleDateString()}
                     </div>
@@ -481,7 +483,7 @@ export default function IssuesPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-start gap-2 mb-2">
-                        <DialogTitle className="text-2xl text-[#3D4A2C]">{selectedIssue.title}</DialogTitle>
+                        <DialogTitle className="text-2xl text-foreground">{selectedIssue.title}</DialogTitle>
                         {selectedIssue.fixableIn30Days && (
                           <Badge className="bg-green-100 text-green-800">
                             <Clock className="w-3 h-3 mr-1 icon-hover-spin" />
@@ -499,19 +501,19 @@ export default function IssuesPage() {
                       {getStatusIcon(selectedIssue.status)}
                       <span className="ml-1">{selectedIssue.status}</span>
                     </Badge>
-                    <div className="flex items-center gap-1 text-sm text-[#5A6B4A]">
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground">
                       <MapPin className="w-4 h-4" />
                       {selectedIssue.location}
                     </div>
-                    <div className="flex items-center gap-1 text-sm text-[#5A6B4A]">
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground">
                       <Users className="w-4 h-4" />~{selectedIssue.estimatedImpact} people affected
                     </div>
                   </div>
-                  <div className="bg-[#F6F0D7] p-3 rounded-lg mt-3">
-                    <p className="text-sm text-[#3D4A2C]">
+                  <div className="bg-background p-3 rounded-lg mt-3">
+                    <p className="text-sm text-foreground">
                       <strong>Responsible Authority:</strong> {selectedIssue.responsibleAuthority}
                     </p>
-                    <p className="text-xs text-[#5A6B4A] mt-1">
+                    <p className="text-xs text-muted-foreground mt-1">
                       Reported by {selectedIssue.createdByName} on{" "}
                       {new Date(selectedIssue.createdAt).toLocaleDateString()}
                     </p>
@@ -526,7 +528,7 @@ export default function IssuesPage() {
                       <img
                         src={selectedIssue.proofUrl || "/placeholder.svg"}
                         alt="Issue proof"
-                        className="w-full rounded-lg border border-[#C5D89D]"
+                        className="w-full rounded-lg border border-foreground"
                       />
                     </div>
                   )}
@@ -540,7 +542,7 @@ export default function IssuesPage() {
                     </Button>
                     <Dialog open={solutionDialogOpen} onOpenChange={setSolutionDialogOpen}>
                       <DialogTrigger asChild>
-                        <Button size="sm" className="bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C] gap-2">
+                        <Button size="sm" className="bg-primary hover:bg-primary/90 text-foreground gap-2">
                           <Lightbulb className="w-4 h-4" />
                           Propose Solution
                         </Button>
@@ -561,7 +563,7 @@ export default function IssuesPage() {
                           />
                           <Button
                             onClick={handleAddSolution}
-                            className="w-full bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C]"
+                            className="w-full bg-primary hover:bg-primary/90 text-foreground"
                           >
                             Submit Solution
                           </Button>
@@ -572,16 +574,16 @@ export default function IssuesPage() {
 
                   {selectedIssue.solutions.length > 0 && (
                     <div className="space-y-3">
-                      <h3 className="text-lg font-semibold text-[#3D4A2C] flex items-center gap-2">
+                      <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
                         <Lightbulb className="w-5 h-5" />
                         Proposed Solutions & Actions
                       </h3>
                       {selectedIssue.solutions.map((solution) => (
-                        <Card key={solution.id} className="bg-[#F6F0D7] border-[#C5D89D]">
+                        <Card key={solution.id} className="bg-background border-foreground">
                           <CardContent className="pt-4">
-                            <p className="text-[#3D4A2C] mb-3 whitespace-pre-wrap">{solution.description}</p>
+                            <p className="text-foreground mb-3 whitespace-pre-wrap">{solution.description}</p>
                             <div className="flex items-center justify-between">
-                              <div className="text-sm text-[#5A6B4A]">
+                              <div className="text-sm text-muted-foreground">
                                 by <span className="font-medium">{solution.createdByName}</span>
                               </div>
                               <Button
@@ -601,7 +603,7 @@ export default function IssuesPage() {
                   )}
 
                   <div className="space-y-3">
-                    <h3 className="text-lg font-semibold text-[#3D4A2C] flex items-center gap-2">
+                    <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
                       <MessageCircle className="w-5 h-5" />
                       Discussion
                     </h3>
@@ -615,7 +617,7 @@ export default function IssuesPage() {
                       <Button
                         onClick={handleAddComment}
                         size="sm"
-                        className="bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C]"
+                        className="bg-primary hover:bg-primary/90 text-foreground"
                       >
                         Post Comment
                       </Button>
@@ -625,8 +627,8 @@ export default function IssuesPage() {
                         {selectedIssue.comments.map((comment) => (
                           <Card key={comment.id} className="bg-white">
                             <CardContent className="pt-4">
-                              <p className="text-[#3D4A2C] mb-2">{comment.text}</p>
-                              <div className="text-xs text-[#5A6B4A]">
+                              <p className="text-foreground mb-2">{comment.text}</p>
+                              <div className="text-xs text-muted-foreground">
                                 <span className="font-medium">{comment.createdByName}</span> •{" "}
                                 {new Date(comment.createdAt).toLocaleDateString()}
                               </div>

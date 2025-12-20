@@ -91,19 +91,21 @@ export default function FundraisersPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-[#F6F0D7]">
+      <div className="min-h-screen bg-background">
         <NavBar />
 
         <main className="max-w-7xl mx-auto px-4 py-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
             <div>
-              <h1 className="text-3xl font-bold text-[#3D4A2C] text-balance">Fundraisers</h1>
-              <p className="text-[#5A6B4A] mt-1">Support causes that matter and create your own campaigns</p>
+              <h1 className="text-3xl font-headline font-black text-foreground">Fundraisers</h1>
+              <p className="text-muted-foreground mt-1 font-body">
+                Support causes that matter and create your own campaigns
+              </p>
             </div>
 
             <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
               <DialogTrigger asChild>
-                <Button className="bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C] font-semibold">
+                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-mono uppercase tracking-wide border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(30,30,30,1)]">
                   <Plus className="w-4 h-4 mr-2" />
                   Create Fundraiser
                 </Button>
@@ -165,7 +167,7 @@ export default function FundraisersPage() {
                   </div>
                   <Button
                     onClick={handleCreateFundraiser}
-                    className="w-full bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C] font-semibold"
+                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-mono uppercase tracking-wide border-2 border-foreground"
                   >
                     Submit for Approval
                   </Button>
@@ -178,47 +180,47 @@ export default function FundraisersPage() {
           <div className="grid sm:grid-cols-3 gap-6 mb-8">
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium text-[#5A6B4A] flex items-center gap-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
                   <DollarSign className="w-4 h-4" />
                   Total Raised
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-[#3D4A2C]">
+                <div className="text-3xl font-bold text-foreground">
                   {formatIndianRupees(fundraisers.reduce((sum, f) => sum + f.raised, 0))}
                 </div>
-                <p className="text-xs text-[#5A6B4A] mt-1">Across all campaigns</p>
+                <p className="text-xs text-muted-foreground mt-1">Across all campaigns</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium text-[#5A6B4A] flex items-center gap-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
                   <Target className="w-4 h-4" />
                   Active Campaigns
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-[#3D4A2C]">{fundraisers.length}</div>
-                <p className="text-xs text-[#5A6B4A] mt-1">Currently accepting donations</p>
+                <div className="text-3xl font-bold text-foreground">{fundraisers.length}</div>
+                <p className="text-xs text-muted-foreground mt-1">Currently accepting donations</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium text-[#5A6B4A] flex items-center gap-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
                   <TrendingUp className="w-4 h-4" />
                   Success Rate
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-[#3D4A2C]">
+                <div className="text-3xl font-bold text-foreground">
                   {Math.round(
                     (fundraisers.filter((f) => f.raised >= f.goal).length / Math.max(fundraisers.length, 1)) * 100,
                   )}
                   %
                 </div>
-                <p className="text-xs text-[#5A6B4A] mt-1">Campaigns reached goal</p>
+                <p className="text-xs text-muted-foreground mt-1">Campaigns reached goal</p>
               </CardContent>
             </Card>
           </div>
@@ -239,33 +241,35 @@ export default function FundraisersPage() {
                         <Badge className="bg-green-100 text-green-800 border-green-300">Fully Funded</Badge>
                       )}
                     </div>
-                    <CardTitle className="text-xl text-[#3D4A2C]">{fundraiser.title}</CardTitle>
+                    <CardTitle className="text-xl text-foreground">{fundraiser.title}</CardTitle>
                     <CardDescription className="line-clamp-2">{fundraiser.description}</CardDescription>
                   </CardHeader>
                   <CardContent className="flex-1 flex flex-col justify-between">
                     <div className="space-y-4 mb-4">
                       <div>
                         <div className="flex justify-between text-sm mb-2">
-                          <span className="text-[#5A6B4A]">Progress</span>
-                          <span className="font-semibold text-[#3D4A2C]">{Math.round(progressPercentage)}%</span>
+                          <span className="text-muted-foreground">Progress</span>
+                          <span className="font-semibold text-foreground">{Math.round(progressPercentage)}%</span>
                         </div>
                         <Progress value={progressPercentage} className="h-2" />
                       </div>
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <div className="text-2xl font-bold text-[#3D4A2C]">
+                          <div className="text-2xl font-bold text-foreground">
                             {formatIndianRupees(fundraiser.raised)}
                           </div>
-                          <div className="text-xs text-[#5A6B4A]">raised</div>
+                          <div className="text-xs text-muted-foreground">raised</div>
                         </div>
                         <div>
-                          <div className="text-2xl font-bold text-[#3D4A2C]">{formatIndianRupees(fundraiser.goal)}</div>
-                          <div className="text-xs text-[#5A6B4A]">goal</div>
+                          <div className="text-2xl font-bold text-foreground">
+                            {formatIndianRupees(fundraiser.goal)}
+                          </div>
+                          <div className="text-xs text-muted-foreground">goal</div>
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-sm text-[#5A6B4A]">
+                      <div className="flex items-center justify-between text-sm text-muted-foreground">
                         <div className="flex items-center gap-1">
                           <Calendar className="w-4 h-4" />
                           {daysRemaining} days left
@@ -282,7 +286,7 @@ export default function FundraisersPage() {
                         setSelectedFundraiser(fundraiser)
                         setDonateDialogOpen(true)
                       }}
-                      className="w-full bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C] font-semibold"
+                      className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-mono uppercase tracking-wide border-2 border-foreground"
                     >
                       <Heart className="w-4 h-4 mr-2" />
                       Donate Now
@@ -304,19 +308,19 @@ export default function FundraisersPage() {
                   <DialogDescription>Every contribution makes a difference</DialogDescription>
                 </DialogHeader>
                 <div className="space-y-6 py-4">
-                  <div className="p-4 rounded-lg bg-[#F6F0D7] space-y-2">
+                  <div className="p-4 rounded-lg bg-background space-y-2">
                     <div className="flex justify-between">
-                      <span className="text-sm text-[#5A6B4A]">Current Progress</span>
-                      <span className="text-sm font-semibold text-[#3D4A2C]">
+                      <span className="text-sm text-muted-foreground">Current Progress</span>
+                      <span className="text-sm font-semibold text-foreground">
                         {Math.round(getProgressPercentage(selectedFundraiser.raised, selectedFundraiser.goal))}%
                       </span>
                     </div>
                     <Progress value={getProgressPercentage(selectedFundraiser.raised, selectedFundraiser.goal)} />
                     <div className="flex justify-between text-sm">
-                      <span className="text-[#3D4A2C] font-semibold">
+                      <span className="text-foreground font-semibold">
                         {formatIndianRupees(selectedFundraiser.raised)}
                       </span>
-                      <span className="text-[#5A6B4A]">of {formatIndianRupees(selectedFundraiser.goal)}</span>
+                      <span className="text-muted-foreground">of {formatIndianRupees(selectedFundraiser.goal)}</span>
                     </div>
                   </div>
 
@@ -339,7 +343,7 @@ export default function FundraisersPage() {
                         variant="outline"
                         size="sm"
                         onClick={() => setDonationAmount(amount.toString())}
-                        className="border-[#C5D89D] text-[#3D4A2C] hover:bg-[#C5D89D]"
+                        className="border-foreground text-foreground hover:bg-primary"
                       >
                         ₹{amount}
                       </Button>
@@ -349,7 +353,7 @@ export default function FundraisersPage() {
                   <Button
                     onClick={handleDonate}
                     disabled={!donationAmount || Number.parseFloat(donationAmount) <= 0}
-                    className="w-full bg-[#C5D89D] hover:bg-[#A8B88A] text-[#3D4A2C] font-semibold"
+                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-mono uppercase tracking-wide border-2 border-foreground"
                   >
                     <Heart className="w-4 h-4 mr-2" />
                     Donate {donationAmount ? formatIndianRupees(Number.parseFloat(donationAmount)) : "₹0"}

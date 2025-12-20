@@ -48,30 +48,30 @@ export default function ProfilePage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gradient-to-br from-[#F6F0D7] via-[#F8F4E6] to-[#FFF9E5]">
+      <div className="min-h-screen bg-background">
         <NavBar />
 
         <main className="max-w-6xl mx-auto px-4 py-8">
-          <Card className="mb-8 border-2 border-[#C5D89D] bg-gradient-to-br from-white to-[#F6F0D7]/50">
+          <Card className="mb-8 border-4 border-double border-primary bg-card">
             <CardContent className="pt-8">
               <div className="flex flex-col sm:flex-row items-center gap-6">
-                <Avatar className="h-28 w-28 ring-4 ring-[#C5D89D] shadow-xl">
-                  <AvatarFallback className="bg-gradient-to-br from-[#6B8E4E] to-[#5A7A3E] text-white text-4xl">
+                <Avatar className="h-28 w-28 ring-4 ring-primary shadow-xl rounded-none">
+                  <AvatarFallback className="bg-primary text-primary-foreground text-4xl rounded-none font-headline">
                     {user?.name.charAt(0).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
 
                 <div className="flex-1 text-center sm:text-left">
-                  <h1 className="text-4xl font-bold text-[#3D4A2C] mb-2">{user?.name}</h1>
-                  <p className="text-[#5A6B4A] mb-4">{user?.email}</p>
+                  <h1 className="text-4xl font-headline font-black text-foreground mb-2">{user?.name}</h1>
+                  <p className="text-muted-foreground mb-4 font-mono">{user?.email}</p>
                   <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
-                    <Badge className="bg-gradient-to-r from-[#C5D89D] to-[#A8B88A] text-[#3D4A2C] text-sm px-3 py-1">
+                    <Badge className="bg-primary text-primary-foreground text-sm px-3 py-1 font-mono rounded-none border-2 border-foreground">
                       Level {user?.level}
                     </Badge>
-                    <Badge variant="outline" className="text-sm px-3 py-1">
+                    <Badge variant="outline" className="text-sm px-3 py-1 font-mono rounded-none border-2">
                       Changemaker
                     </Badge>
-                    <Badge variant="outline" className="text-sm px-3 py-1">
+                    <Badge variant="outline" className="text-sm px-3 py-1 font-mono rounded-none border-2">
                       {user?.points} Points
                     </Badge>
                   </div>
@@ -80,7 +80,7 @@ export default function ProfilePage() {
                 {isOwnProfile && (
                   <Button
                     variant="outline"
-                    className="border-[#C5D89D] text-[#3D4A2C] hover:bg-[#C5D89D]/20 bg-transparent"
+                    className="border-2 border-foreground text-foreground hover:bg-foreground hover:text-background font-mono uppercase tracking-wide bg-transparent"
                   >
                     <Edit className="w-4 h-4 mr-2" />
                     Edit Profile
