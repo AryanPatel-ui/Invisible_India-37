@@ -256,48 +256,68 @@ export default function RewardsPage() {
             <TabsContent value="achievements" className="space-y-6">
               {/* Achievement Stats */}
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <Card className="bg-gradient-to-br from-[#FFD700] to-[#FFA500] border-none text-white">
+                <Card className="bg-gradient-to-br from-[#C4A84A] to-[#8B6F47] border-2 border-[#8B6F47] hover:scale-105 transition-transform duration-300 group">
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-3">
-                      <Trophy className="w-8 h-8 icon-spin" />
+                      <div className="p-3 bg-[#F5F1E8] rounded-sm border-2 border-[#8B6F47]">
+                        <Trophy
+                          className="w-8 h-8 text-[#8B6F47] group-hover:animate-spin-once transition-transform duration-500"
+                          strokeWidth={2}
+                        />
+                      </div>
                       <div>
-                        <div className="text-3xl font-bold">{userResolvedIssues.length}</div>
-                        <div className="text-sm text-white/90">Issues Resolved</div>
+                        <div className="text-3xl font-bold text-[#1E1E1E]">{userResolvedIssues.length}</div>
+                        <div className="text-sm text-[#1E1E1E]/80">Issues Resolved</div>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
-                <Card className="bg-gradient-to-br from-[#3D4A2C] to-[#5A6B4A] border-none text-white">
+                <Card className="bg-gradient-to-br from-[#6E8B74] to-[#3A5F0B] border-2 border-[#3A5F0B] hover:scale-105 transition-transform duration-300 group">
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-3">
-                      <Users className="w-8 h-8 icon-spin" />
+                      <div className="p-3 bg-[#F5F1E8] rounded-sm border-2 border-[#3A5F0B]">
+                        <Users
+                          className="w-8 h-8 text-[#3A5F0B] group-hover:animate-spin-once transition-transform duration-500"
+                          strokeWidth={2}
+                        />
+                      </div>
                       <div>
-                        <div className="text-3xl font-bold">
+                        <div className="text-3xl font-bold text-[#1E1E1E]">
                           {userResolvedIssues.reduce((sum, issue) => sum + issue.estimatedImpact, 0)}
                         </div>
-                        <div className="text-sm text-white/90">People Helped</div>
+                        <div className="text-sm text-[#1E1E1E]/80">People Helped</div>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
-                <Card className="bg-gradient-to-br from-[#C5D89D] to-[#A8B88A] border-none text-white">
+                <Card className="bg-gradient-to-br from-[#DED8CC] to-[#CFC8BA] border-2 border-[#8B6F47] hover:scale-105 transition-transform duration-300 group">
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-3">
-                      <CheckCircle className="w-8 h-8 icon-spin" />
+                      <div className="p-3 bg-[#F5F1E8] rounded-sm border-2 border-[#8B6F47]">
+                        <CheckCircle
+                          className="w-8 h-8 text-[#6E8B74] group-hover:animate-spin-once transition-transform duration-500"
+                          strokeWidth={2}
+                        />
+                      </div>
                       <div>
-                        <div className="text-3xl font-bold">{user?.points || 0}</div>
-                        <div className="text-sm text-white/90">Civic XP Earned</div>
+                        <div className="text-3xl font-bold text-[#1E1E1E]">{user?.points || 0}</div>
+                        <div className="text-sm text-[#1E1E1E]/80">Civic XP Earned</div>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
-                <Card className="bg-gradient-to-br from-[#8B4513] to-[#A0522D] border-none text-white">
+                <Card className="bg-gradient-to-br from-[#8B6F47] to-[#6B5737] border-2 border-[#8B6F47] hover:scale-105 transition-transform duration-300 group">
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-3">
-                      <Award className="w-8 h-8 icon-spin" />
+                      <div className="p-3 bg-[#F5F1E8] rounded-sm border-2 border-[#8B6F47]">
+                        <Award
+                          className="w-8 h-8 text-[#C4A84A] group-hover:animate-spin-once transition-transform duration-500"
+                          strokeWidth={2}
+                        />
+                      </div>
                       <div>
-                        <div className="text-3xl font-bold">{userResolvedIssues.length}</div>
-                        <div className="text-sm text-white/90">Certificates</div>
+                        <div className="text-3xl font-bold text-[#1E1E1E]">{userResolvedIssues.length}</div>
+                        <div className="text-sm text-[#1E1E1E]/80">Certificates</div>
                       </div>
                     </div>
                   </CardContent>
